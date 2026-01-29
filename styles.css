@@ -39,15 +39,15 @@ body {
     left: 0;
     right: 0;
     z-index: 1000;
-    background-color: rgba(10, 40, 24, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(10, 40, 24, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .nav-container {
     max-width: 1600px;
     margin: 0 auto;
-    padding: 20px 60px;
+    padding: 18px 60px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -56,43 +56,82 @@ body {
 .logo {
     font-family: 'Playfair Display', serif;
     font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.8;
 }
 
 .logo-text {
-    font-size: 24px;
-    line-height: 1.2;
-    letter-spacing: 1px;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
     color: var(--white);
+    font-weight: 800;
 }
 
 .nav-menu {
     display: flex;
-    gap: 40px;
+    gap: 8px;
     list-style: none;
     align-items: center;
 }
 
-.nav-menu a {
-    color: var(--light-text);
+.nav-menu li a {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 400;
-    transition: color 0.3s ease;
-    letter-spacing: 0.3px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.2px;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
 }
 
-.nav-menu a:hover {
+.nav-menu li a:hover {
     color: var(--white);
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.nav-menu li a:active,
+.nav-menu li a.active {
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(0);
+}
+
+.nav-menu li a.active {
+    color: var(--white);
+    font-weight: 500;
 }
 
 .cart-icon {
     color: var(--white);
     cursor: pointer;
-    transition: opacity 0.3s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .cart-icon:hover {
-    opacity: 0.7;
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.cart-icon:active {
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(0);
 }
 
 /* Hero Section */
