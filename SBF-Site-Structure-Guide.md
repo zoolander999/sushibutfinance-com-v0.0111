@@ -1,64 +1,73 @@
 # SBF Official Site — Drop Guide
 
-## 🗂️ File Structure
+Live entry point: **`index.html`** (GitHub Pages serves the repo root). Everything below is where you **drop files** and later wire them in the page or JSON.
+
+## Folder map
 
 ```
-sbf-site/
+├── index.html
 ├── assets/
-│   ├── images/
-│   │   ├── album-art/        ← Drop album covers here (JPG/PNG/WEBP)
-│   │   ├── artist-photos/    ← Press shots, live photos
-│   │   ├── blog/             ← Blog post header images
-│   │   └── products/         ← Product photos (clothes, merch, fragrance)
-│   ├── audio/                ← Song previews / singles (MP3/WAV/OGG)
-│   ├── video/                ← Music videos, trailers (MP4/WEBM)
-│   └── icons/                ← Favicon, logo variants (SVG/PNG/ICO)
+│   ├── audio/                    ← singles, previews, stems (MP3 / WAV / OGG)
+│   ├── video/                    ← music videos, trailers, loops (MP4 / WEBM)
+│   ├── icons/                    ← favicon sizes, app icons (PNG / ICO / SVG)
+│   ├── brand-kit/                ← logo packs, PDF guidelines, font files (licensed), ZIP exports
+│   └── images/
+│       ├── album-art/            ← cover art (JPG / PNG / WEBP)
+│       ├── artist-photos/        ← press, live, portraits
+│       ├── promo-banners/        ← hero strips, ads, social crops
+│       ├── blog/                  ← post headers & inline images for blog
+│       ├── logos/                 ← wordmarks, marks, monochrome variants (SVG / PNG)
+│       └── products/
+│           ├── fashion/           ← apparel on-model / flat lay
+│           ├── swag/              ← hats, bags, accessories
+│           ├── fragrance/         ← bottles, packs, lifestyle
+│           └── general/           ← anything for sale that doesn’t fit above
 │
-├── data/
-│   ├── music/                ← albums.json, tracks.json
-│   ├── shop/                 ← products.json (clothes, fragrance, swag)
-│   ├── blog/                 ← posts.json or individual post .md files
-│   └── research/             ← research-reports.json or .md files
+├── content/                       ← long-form copy (optional; can use JSON-only instead)
+│   ├── blog/                      ← `.md` posts if you prefer files over CMS/JSON
+│   ├── articles/                ← features, interviews, long reads
+│   └── research/                 ← `.md` or `.pdf` drops before listing in JSON
 │
-├── pages/
-│   ├── index.html            ← Homepage (main site)
-│   ├── music.html            ← Music / Albums page
-│   ├── shop.html             ← Shop (merch, clothes, fragrance)
-│   ├── blog.html             ← Blog / Articles
-│   └── research.html         ← Research Reports page
+├── data/                          ← what the site will **read** when you hook it up
+│   ├── music/
+│   │   ├── albums.json
+│   │   └── tracks.json
+│   ├── shop/
+│   │   └── products.json
+│   ├── blog/
+│   │   └── posts.json
+│   └── research/
+│       └── reports.json
 │
-├── components/               ← Reusable HTML/JS snippets
-│   ├── nav.html
-│   ├── product-card.html
-│   ├── album-card.html
-│   └── blog-card.html
-│
-├── styles/
-│   ├── main.css              ← Global styles + CSS variables
-│   ├── light.css             ← Light mode overrides
-│   └── pink.css              ← Drunk Tank Pink mode overrides
-│
-└── index.html                ← Entry point (same as pages/index.html)
+├── components/                    ← future: shared HTML snippets
+├── styles/                        ← future: split CSS out of index.html
+└── pages/                         ← future: extra HTML routes if you split the SPA
 ```
 
-## 🎵 How to Drop New Music
-1. Add album art → `assets/images/album-art/album-name.jpg`
-2. Add audio previews → `assets/audio/track-name.mp3`
-3. Update `data/music/albums.json` with new album entry
+## Quick drops
 
-## 👕 How to Add New Products
-1. Add product photos → `assets/images/products/product-name.jpg`
-2. Update `data/shop/products.json` with new product entry
+| You have… | Put it here |
+|-----------|-------------|
+| Album covers | `assets/images/album-art/` |
+| Song previews | `assets/audio/` |
+| Music videos | `assets/video/` |
+| Promo / hero banners | `assets/images/promo-banners/` |
+| Blog images | `assets/images/blog/` |
+| Fashion / swag / fragrance photos | `assets/images/products/fashion/` (etc.) |
+| Random shop SKUs | `assets/images/products/general/` |
+| Logo & brand kit | `assets/images/logos/` + `assets/brand-kit/` |
+| Research PDFs | `content/research/` (and link from `data/research/reports.json` later) |
 
-## 📝 How to Publish a Blog Post
-1. Add header image → `assets/images/blog/post-slug.jpg`
-2. Add post to `data/blog/posts.json` OR create `data/blog/post-slug.md`
+## JSON (when you connect the site)
 
-## 📊 How to Drop Research Reports
-1. Add to `data/research/research-reports.json`
+- **Music:** edit `data/music/albums.json` + `data/music/tracks.json`; point `art` paths at `assets/images/album-art/…` and audio at `assets/audio/…`.
+- **Shop:** edit `data/shop/products.json`; images under `assets/images/products/…`.
+- **Blog:** edit `data/blog/posts.json` or add Markdown under `content/blog/`.
+- **Research:** edit `data/research/reports.json`; files in `content/research/`.
 
-## 🎨 Color Modes
-- Light Mode: clean white/cream with black and gold
-- Drunk Tank Pink: hot institutional pink with black and white
+## Color modes
 
-Toggle via the mode button in the nav.
+- **Light:** cream / black / gold (default in `index.html`).
+- **Drunk Tank Pink:** toggle in the nav.
+
+Hook `index.html` up to these paths when you are ready; the folders are safe to fill now.
