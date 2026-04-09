@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBF — Official</title>
+  <meta name="description" content="SBF Official — Music, Merch, Fragrance. New Album May 18th.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍣</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,300;0,700;1,300;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f5f0e8;--bg2:#ede7d9;--bg3:#e4ddd0;--card:#fff;--fg:#0a0a0a;--fgm:#666;--fgs:#999;--red:#c8102e;--gold:#c49a00;--border:#d0c8b8;--nav-bg:rgba(245,240,232,0.96);--shadow:0 4px 28px rgba(0,0,0,0.08);--fd:'Bebas Neue',sans-serif;--fb:'Space Mono',monospace;--fs:'Noto Serif Display',serif;--cdbg:#0a0a0a;--cdfg:#f5f0e8}
+    [data-theme="pink"]{--bg:#ff91a4;--bg2:#ff7a90;--bg3:#ff6080;--card:#ffb3c0;--fg:#1a0008;--fgm:#5a0018;--fgs:#7a0025;--red:#fff;--gold:#1a0008;--border:#e0305a;--nav-bg:rgba(255,110,140,0.97);--shadow:0 4px 28px rgba(200,0,60,0.2);--cdbg:#1a0008;--cdfg:#ff91a4}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:14px;line-height:1.6;transition:background .35s,color .35s;overflow-x:hidden;min-height:100vh}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5}
+    a,button{cursor:pointer}
+    img{max-width:100%;display:block}
+    button{font-family:var(--fb)}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px;transition:background .35s,border-color .35s}
+    .n-logo{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;text-decoration:none;color:var(--fg)}
+    .n-logo-box{width:38px;height:38px;border:2px solid var(--fg);border-radius:3px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s,background .35s,border-color .35s}
+    .n-logo:hover .n-logo-box{transform:rotate(-5deg) scale(1.08)}
+    .n-logo-text{font-family:var(--fd);font-size:26px;letter-spacing:.12em;transition:color .35s}
+    .n-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+    .n-links a{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fgm);text-decoration:none;transition:color .2s;position:relative;padding-bottom:2px;cursor:pointer}
+    .n-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .2s,background .35s}
+    .n-links a:hover{color:var(--fg)}
+    .n-links a:hover::after,.n-links a.active::after{transform:scaleX(1)}
+    .n-links a.active{color:var(--fg)}
+    .n-right{display:flex;align-items:center;gap:.75rem}
+    .mode-btn{background:var(--red);color:#fff;border:none;padding:6px 13px;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border-radius:2px;transition:all .2s;white-space:nowrap}
+    .mode-btn:hover{opacity:.85;transform:translateY(-1px)}
+    [data-theme="pink"] .mode-btn{background:var(--fg);color:var(--bg)}
+    .cart-btn{background:none;border:2px solid var(--border);color:var(--fg);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:2px;transition:all .2s;font-size:15px;position:relative}
+    .cart-btn:hover{border-color:var(--red);color:var(--red)}
+    .cart-count{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:8px;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;transition:background .35s}
+
+    /* APP */
+    #app{padding-top:60px;min-height:100vh}
+    .page{animation:pgIn .35s ease both}
+    @keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+    /* ANNOUNCE */
+    .announce{background:var(--red);color:#fff;text-align:center;padding:9px 1rem;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .35s}
+    [data-theme="pink"] .announce{background:var(--fg);color:var(--bg)}
+
+    /* TICKER */
+    .ticker{background:var(--fg);color:var(--bg);overflow:hidden;padding:11px 0;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);transition:background .35s,color .35s,border-color .35s}
+    [data-theme="pink"] .ticker{background:var(--bg3);color:var(--fg);border-color:var(--bg3)}
+    .ticker-inner{display:flex;animation:tick 30s linear infinite;white-space:nowrap}
+    .ticker-inner span{font-family:var(--fd);font-size:20px;letter-spacing:.15em;padding-right:3rem;flex-shrink:0}
+    @keyframes tick{to{transform:translateX(-50%)}}
+
+    /* HERO */
+    .hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:4rem 2rem 3rem;text-align:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:clamp(180px,30vw,420px);color:var(--fg);opacity:.04;user-select:none;pointer-events:none;letter-spacing:-.04em}
+    .sushi-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .sdrop{position:absolute;opacity:.07;animation:sfall linear infinite}
+    @keyframes sfall{0%{transform:translateY(-60px) rotate(0);opacity:0}10%{opacity:.07}90%{opacity:.07}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+    .hero-eye{font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--red);margin-bottom:.9rem;animation:fup .6s .1s both;transition:color .35s}
+    .hero-h1{font-family:var(--fd);font-size:clamp(88px,20vw,240px);line-height:.9;letter-spacing:.05em;margin-bottom:.4rem;animation:fup .6s .2s both}
+    .hero-sub{font-family:var(--fs);font-size:clamp(15px,2.5vw,24px);font-weight:300;font-style:italic;color:var(--fgm);margin-bottom:2.5rem;animation:fup .6s .3s both}
+    @keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+    /* COUNTDOWN */
+    .cdown-wrap{background:var(--cdbg);color:var(--cdfg);border:3px solid var(--red);padding:1.75rem 2.5rem;max-width:640px;width:100%;text-align:center;position:relative;animation:fup .6s .4s both;transition:background .35s,color .35s,border-color .35s}
+    .cdown-wrap::before{content:'🍣 NEW ALBUM 🍣';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:.2em;padding:3px 10px;transition:background .35s}
+    .cdown-title{font-family:var(--fd);font-size:clamp(26px,5vw,52px);letter-spacing:.1em;margin-bottom:.2rem}
+    .cdown-date{font-size:10px;letter-spacing:.25em;opacity:.65;margin-bottom:1.4rem;text-transform:uppercase}
+    .cdown-nums{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+    .cu{text-align:center;min-width:64px}
+    .cn{font-family:var(--fd);font-size:clamp(42px,8vw,72px);line-height:1;display:block;letter-spacing:.04em}
+    .cl{font-size:9px;letter-spacing:.2em;opacity:.55;text-transform:uppercase}
+    .csep{font-family:var(--fd);font-size:56px;line-height:1.15;opacity:.35;margin-top:4px}
+    .presave{display:inline-block;margin-top:1.4rem;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;padding:13px 32px;border:none;transition:all .2s}
+    .presave:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,16,46,.35)}
+
+    /* SECTIONS */
+    .sec{padding:5.5rem 2rem;transition:background .35s}
+    .sec-alt{background:var(--bg2)}
+    .container{max-width:1240px;margin:0 auto}
+    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;border-bottom:1px solid var(--border);padding-bottom:.9rem;transition:border-color .35s}
+    .sec-h2{font-family:var(--fd);font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:.06em}
+    .sec-more{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);cursor:pointer;transition:opacity .2s,color .35s;text-decoration:none}
+    .sec-more:hover{opacity:.7}
+
+    /* PRODUCTS */
+    .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px}
+    .pcard{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:transform .2s,box-shadow .2s,background .35s,border-color .35s}
+    .pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);z-index:2}
+    .p-img{aspect-ratio:1;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden;transition:background .35s}
+    .p-tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;transition:background .35s}
+    .p-info{padding:1.1rem}
+    .p-cat{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--fgm);margin-bottom:.2rem;transition:color .35s}
+    .p-name{font-family:var(--fd);font-size:22px;letter-spacing:.05em;margin-bottom:.3rem}
+    .p-price{font-size:14px;font-weight:700;margin-bottom:.7rem}
+    .p-btn{display:block;width:100%;background:var(--fg);color:var(--bg);border:none;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:11px;transition:background .2s,color .2s}
+    .p-btn:hover{background:var(--red);color:#fff}
+
+    /* ALBUMS */
+    .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem}
+    .acard{cursor:pointer}
+    .a-art{aspect-ratio:1;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;overflow:hidden;transition:transform .3s,background .35s,border-color .35s}
+    .acard:hover .a-art{transform:translateY(-5px)}
+    .a-vinyl{position:absolute;right:-28%;top:8%;width:75%;aspect-ratio:1;background:conic-gradient(from 0deg,#111,#333 2%,#111 4%,#2a2a2a 5%,#111 8%,#222 10%,#111 12%,#333 50%,#111 52%,#222 60%,#111);border-radius:50%;box-shadow:-8px 4px 20px rgba(0,0,0,.4);transition:transform .4s}
+    .acard:hover .a-vinyl{transform:translateX(16%)}
+    .a-info{padding:.9rem 0}
+    .a-title{font-family:var(--fd);font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
+    .a-meta{font-size:11px;color:var(--fgm);letter-spacing:.08em;transition:color .35s}
+    .a-price{font-size:13px;font-weight:700;margin-top:.4rem}
+
+    /* BLOG */
+    .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px}
+    .bcard{background:var(--card);border:1px solid var(--border);padding:1.75rem;cursor:pointer;transition:background .2s,transform .2s,border-color .35s}
+    .bcard:hover{background:var(--bg2);transform:translateY(-2px)}
+    .b-cat{font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:.65rem;transition:color .35s}
+    .b-title{font-family:var(--fs);font-size:21px;font-weight:700;line-height:1.3;margin-bottom:.65rem}
+    .b-exc{font-size:12px;color:var(--fgm);line-height:1.75;margin-bottom:1.4rem;transition:color .35s}
+    .b-meta{font-size:10px;letter-spacing:.1em;color:var(--fgm);border-top:1px solid var(--border);padding-top:.9rem;transition:color .35s,border-color .35s}
+    .b-read{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-top:.6rem;display:inline-block;transition:color .35s}
+
+    /* PAGE HERO */
+    .page-hero{background:var(--bg2);border-bottom:2px solid var(--fg);padding:3.5rem 2rem 3rem;transition:background .35s,border-color .35s}
+    .page-hero-inner{max-width:1240px;margin:0 auto}
+    .page-breadcrumb{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--fgm);margin-bottom:.7rem;cursor:pointer;transition:color .35s}
+    .page-breadcrumb span{color:var(--red);transition:color .35s}
+    .page-h1{font-family:var(--fd);font-size:clamp(64px,12vw,150px);line-height:.9;letter-spacing:.04em;margin-bottom:.4rem}
+    .page-desc{font-family:var(--fs);font-size:17px;font-style:italic;font-weight:300;color:var(--fgm);max-width:560px;transition:color .35s}
+
+    /* FRAGRANCE */
+    .frag-hero{min-height:72vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;position:relative;overflow:hidden}
+    .frag-hero-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:clamp(100px,20vw,300px);opacity:.04;pointer-events:none;user-select:none;letter-spacing:-.02em}
+    .frag-hero-content{position:relative;z-index:2}
+    .frag-eyebrow{font-size:9px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;transition:color .35s}
+    .frag-h1{font-family:var(--fd);font-size:clamp(72px,15vw,180px);line-height:.9;letter-spacing:.04em;margin-bottom:.5rem}
+    .frag-tagline{font-family:var(--fs);font-size:clamp(16px,2.5vw,26px);font-style:italic;font-weight:300;color:var(--fgm);margin-bottom:2rem;transition:color .35s}
+    .frag-feature{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;padding:5rem 2rem}
+    @media(max-width:768px){.frag-feature{grid-template-columns:1fr;gap:2.5rem}}
+    .frag-bottle{aspect-ratio:3/4;background:var(--bg2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px;position:relative;overflow:hidden;transition:background .35s,border-color .35s}
+    .frag-bottle::after{content:'OMAKASE №1';position:absolute;bottom:1.5rem;font-family:var(--fd);font-size:18px;letter-spacing:.2em;color:var(--fgm);transition:color .35s}
+    .frag-copy h2{font-family:var(--fd);font-size:clamp(44px,7vw,80px);line-height:.95;letter-spacing:.04em;margin-bottom:1.3rem}
+    .frag-copy p{font-family:var(--fs);font-size:17px;font-style:italic;font-weight:300;color:var(--fgm);line-height:1.75;margin-bottom:1.75rem;transition:color .35s}
+    .notes{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.75rem}
+    .note{border:1px solid var(--border);padding:5px 13px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--fgm);transition:border-color .35s,color .35s}
+    .frag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px}
+    .frag-card{background:var(--card);border:1px solid var(--border);padding:1.75rem;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,background .35s,border-color .35s}
+    .frag-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .frag-card-emoji{font-size:56px;margin-bottom:1rem;display:block}
+    .frag-card-name{font-family:var(--fd);font-size:24px;letter-spacing:.06em;margin-bottom:.25rem}
+    .frag-card-sub{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--fgm);margin-bottom:.75rem;transition:color .35s}
+    .frag-card-price{font-size:16px;font-weight:700;margin-bottom:.9rem}
+
+    /* RESEARCH */
+    .research-hero{background:var(--fg);color:var(--bg);padding:5rem 2rem;text-align:center;transition:background .35s,color .35s}
+    [data-theme="pink"] .research-hero{background:var(--bg3);color:var(--fg)}
+    .rh-label{font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:.9rem}
+    .rh-h1{font-family:var(--fd);font-size:clamp(64px,13vw,160px);line-height:.9;letter-spacing:.05em;margin-bottom:.75rem}
+    .rh-sub{font-family:var(--fs);font-size:clamp(14px,2vw,20px);font-weight:300;font-style:italic;opacity:.7;max-width:600px;margin:0 auto}
+    .report-list{display:flex;flex-direction:column;gap:2px}
+    .rcard{background:var(--card);border:1px solid var(--border);display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;padding:1.75rem 2rem;cursor:pointer;transition:background .2s,transform .2s,border-color .35s}
+    .rcard:hover{background:var(--bg2);transform:translateX(4px)}
+    .rcard-num{font-family:var(--fd);font-size:48px;letter-spacing:.04em;color:var(--border);line-height:1;min-width:60px;text-align:center;transition:color .2s,border-color .35s}
+    .rcard:hover .rcard-num{color:var(--red)}
+    .rcard-cat{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:.4rem;transition:color .35s}
+    .rcard-title{font-family:var(--fs);font-size:20px;font-weight:700;line-height:1.3;margin-bottom:.3rem}
+    .rcard-exc{font-size:12px;color:var(--fgm);line-height:1.6;transition:color .35s}
+    .rcard-arrow{font-size:24px;color:var(--border);transition:color .2s,transform .2s,border-color .35s}
+    .rcard:hover .rcard-arrow{color:var(--red);transform:translateX(4px)}
+    @media(max-width:600px){.rcard{grid-template-columns:1fr}.rcard-num{font-size:28px;min-width:auto}.rcard-arrow{display:none}}
+
+    /* FILTER TABS */
+    .filter-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:2rem;overflow-x:auto;scrollbar-width:none;transition:border-color .35s}
+    .filter-tabs::-webkit-scrollbar{display:none}
+    .ftab{background:none;border:none;border-bottom:2px solid transparent;padding:10px 18px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fgm);cursor:pointer;transition:all .2s;white-space:nowrap;margin-bottom:-1px}
+    .ftab:hover{color:var(--fg)}
+    .ftab.on{border-bottom-color:var(--red);color:var(--fg)}
+
+    /* FOOTER */
+    footer{background:var(--bg2);border-top:2px solid var(--fg);padding:4rem 2rem 2rem;transition:background .35s,border-color .35s}
+    .ft{max-width:1240px;margin:0 auto}
+    .ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border);transition:border-color .35s}
+    @media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr}}
+    @media(max-width:540px){.ft-top{grid-template-columns:1fr}}
+    .ft-brand-icon{font-size:40px;margin-bottom:.75rem;display:block}
+    .ft-brand-name{font-family:var(--fd);font-size:32px;letter-spacing:.1em;margin-bottom:.5rem}
+    .ft-brand-desc{font-size:11px;color:var(--fgm);line-height:1.7;max-width:260px;transition:color .35s}
+    .ft-socials{display:flex;gap:.6rem;margin-top:1rem}
+    .ft-si{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--fgm);transition:all .2s;cursor:pointer;text-decoration:none}
+    .ft-si:hover{background:var(--red);color:#fff;border-color:var(--red)}
+    .ft-col h4{font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;margin-bottom:.9rem}
+    .ft-col ul{list-style:none}
+    .ft-col ul li{margin-bottom:.45rem}
+    .ft-col ul li a{font-size:12px;color:var(--fgm);text-decoration:none;transition:color .2s;cursor:pointer}
+    .ft-col ul li a:hover{color:var(--red)}
+    .ft-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+    .ft-legal{font-size:10px;color:var(--fgm);letter-spacing:.08em;transition:color .35s}
+    .ft-legal a{color:var(--fgm);text-decoration:none;margin-left:.9rem;cursor:pointer}
+    .ft-legal a:hover{color:var(--red)}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:1.75rem;right:1.75rem;background:var(--fg);color:var(--bg);padding:.9rem 1.4rem;font-size:12px;font-weight:700;letter-spacing:.08em;z-index:9998;transform:translateY(80px);opacity:0;transition:all .3s;max-width:300px;border-left:4px solid var(--red)}
+    .toast.show{transform:none;opacity:1}
+
+    /* RESPONSIVE */
+    @media(max-width:800px){nav{padding:0 1.2rem}.n-links{display:none}.mode-btn{display:none}.sec{padding:3.5rem 1.2rem}}
+  </style>
+</head>
+<body>
+
+<div class="announce">🍣 NEW ALBUM DROPPING MAY 18TH — PRE-SAVE NOW &nbsp;·&nbsp; FREE SHIPPING OVER $75</div>
+
+<nav>
+  <div class="n-logo" onclick="go('home')" title="Go to Home">
+    <div class="n-logo-box">🍣</div>
+    <span class="n-logo-text">SBF</span>
+  </div>
+  <ul class="n-links">
+    <li><a id="nl-music"     onclick="go('music')">Music</a></li>
+    <li><a id="nl-shop"      onclick="go('shop')">Shop</a></li>
+    <li><a id="nl-fragrance" onclick="go('fragrance')">Fragrance</a></li>
+    <li><a id="nl-blog"      onclick="go('blog')">Blog</a></li>
+    <li><a id="nl-research"  onclick="go('research')">Research</a></li>
+  </ul>
+  <div class="n-right">
+    <button class="mode-btn" id="modeBtn" onclick="toggleMode()">🩷 DRUNK TANK PINK</button>
+    <button class="cart-btn" onclick="toast('Cart coming soon! 🛒')">🛒<span class="cart-count" id="cc">0</span></button>
+  </div>
+</nav>
+
+<div id="app"></div>
+<div class="toast" id="toastEl"></div>
+
+<script>
+/* ---- STATE ---- */
+let cart = 0;
+let pg = '';
+
+/* ---- DATA ---- */
+const ALBUMS = [
+  {title:'UNTITLED',meta:'Upcoming — May 18, 2025',e:'🍣',tag:'UPCOMING',fmt:'Digital $9.99 · CD $14.99 · Vinyl $29.99'},
+  {title:'DEMO TAPE VOL. 1',meta:'2024 · 8 tracks',e:'📼',tag:null,fmt:'Digital $6.99 · Tape $12.99'},
+  {title:'OMAKASE EP',meta:'2023 · 5 tracks',e:'🍱',tag:null,fmt:'Digital $4.99'},
+];
+
+const PRODUCTS = [
+  {id:'p1',name:'SBF Logo Tee',cat:'Apparel',price:'$35',e:'👕',tag:null,type:'apparel'},
+  {id:'p2',name:'Chef Hoodie',cat:'Apparel',price:'$75',e:'🧥',tag:'BESTSELLER',type:'apparel'},
+  {id:'p3',name:'Sushi Chef Cap',cat:'Accessories',price:'$40',e:'🧢',tag:null,type:'accessories'},
+  {id:'p4',name:'Stop Being Greedy Tee',cat:'Apparel',price:'$35',e:'🍱',tag:null,type:'apparel'},
+  {id:'p5',name:'Knife & Board Crewneck',cat:'Apparel',price:'$65',e:'🔪',tag:'NEW',type:'apparel'},
+  {id:'p6',name:'Omakase Tote',cat:'Accessories',price:'$28',e:'👜',tag:null,type:'accessories'},
+  {id:'p7',name:'SBF Beanie',cat:'Accessories',price:'$30',e:'🎩',tag:null,type:'accessories'},
+  {id:'p8',name:'Omakase Bundle',cat:'Bundle',price:'$199',e:'🎁',tag:'BUNDLE',type:'bundle'},
+];
+
+const FRAGS = [
+  {name:'Omakase №1',sub:'Eau de Parfum',price:'$120',sizes:'30ml · 50ml · 100ml',e:'🍶',notes:['Hinoki Wood','Yuzu','Sea Salt','White Tea','Cedar']},
+  {name:'Knife & Fire',sub:'Eau de Cologne',price:'$95',sizes:'50ml · 100ml',e:'🕯️',notes:['Charred Oak','Black Pepper','Leather','Vetiver']},
+  {name:'The Kitchen',sub:'Room Spray',price:'$55',sizes:'200ml',e:'🌿',notes:['Cypress','Ginger Root','Green Tea','Rice Paper']},
+];
+
+const POSTS = [
+  {cat:'Music',title:'The Craft Behind the Album',date:'Apr 1, 2025',auth:'SBF',exc:"Every track started in the same place — the kitchen. Here's what went into it.",rt:'5 min'},
+  {cat:'Culture',title:'Why Omakase Changed Everything',date:'Mar 15, 2025',auth:'SBF',exc:"Total trust in the chef. No menu, no choices. Just the work. That's the philosophy.",rt:'4 min'},
+  {cat:'Business',title:'Owning Your Masters in 2025',date:'Feb 28, 2025',auth:'SBF',exc:'How independent artists are reclaiming ownership in the streaming era.',rt:'7 min'},
+  {cat:'Travel',title:'Tokyo, Kyoto & What I Brought Back',date:'Jan 20, 2025',auth:'SBF',exc:'A week eating through Japan changed the music. Here\'s the journey.',rt:'6 min'},
+  {cat:'Music',title:'Sampling as Sushi: Fresh Cuts Only',date:'Jan 5, 2025',auth:'SBF',exc:'Why every sample on the new album is either cleared or cooked from scratch.',rt:'3 min'},
+  {cat:'Fragrance',title:'Building a Scent Like Building a Song',date:'Dec 10, 2024',auth:'SBF',exc:'The process behind Omakase №1 — fragrance and music are the same craft.',rt:'5 min'},
+];
+
+const REPORTS = [
+  {num:'01',cat:'Market Analysis',title:'The Economics of Independent Music in 2025',exc:'How independent artists are building sustainable careers outside the major label system.',date:'Mar 15, 2025',pages:24},
+  {num:'02',cat:'Industry Report',title:'Fragrance × Music: An Untapped Convergence',exc:'How artists are successfully extending into fragrance as a brand vertical.',date:'Feb 1, 2025',pages:18},
+  {num:'03',cat:'Consumer Research',title:"Who Buys Artist Merch in 2025",exc:"Gen Z's relationship with artist merch, physical media, and brand loyalty.",date:'Jan 10, 2025',pages:31},
+  {num:'04',cat:'Deep Dive',title:"Vinyl's Return: Nostalgia or New Normal?",exc:'Vinyl sales data, collector behavior, and what it means for artist revenue.',date:'Dec 5, 2024',pages:22},
+];
+
+/* ---- ROUTER ---- */
+function go(page) {
+  pg = page;
+  // Update nav active state
+  ['music','shop','fragrance','blog','research'].forEach(id => {
+    const el = document.getElementById('nl-'+id);
+    if (el) el.classList.toggle('active', id === page);
+  });
+
+  const app = document.getElementById('app');
+  const div = document.createElement('div');
+  div.className = 'page';
+  div.innerHTML = pages[page]() + footer();
+  app.innerHTML = '';
+  app.appendChild(div);
+
+  if (page === 'home') homeInit();
+  if (page === 'shop') shopInit();
+  if (page === 'blog') blogInit();
+
+  window.scrollTo({top:0});
+  document.title = page === 'home' ? 'SBF — Official' : 'SBF — ' + page[0].toUpperCase() + page.slice(1);
+}
+
+/* ---- COMPONENT BUILDERS ---- */
+function albumCard(a) {
+  return `<div class="acard" onclick="toast('${a.tag==='UPCOMING'?'Pre-order opens soon! 🍣':'Playing: '+a.title+' 🎵'}')">
+    <div class="a-art">${a.e}<div class="a-vinyl"></div>${a.tag?`<div class="p-tag">${a.tag}</div>`:''}</div>
+    <div class="a-info"><div class="a-title">${a.title}</div><div class="a-meta">${a.meta}</div><div class="a-price">${a.fmt}</div></div>
+  </div>`;
+}
+
+function productCard(p) {
+  return `<div class="pcard">
+    <div class="p-img">${p.e}${p.tag?`<div class="p-tag">${p.tag}</div>`:''}</div>
+    <div class="p-info">
+      <div class="p-cat">${p.cat}</div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-price">${p.price}</div>
+      <button class="p-btn" onclick="event.stopPropagation();addCart();toast('Added: ${p.name} 🍣')">Add to Cart</button>
+    </div>
+  </div>`;
+}
+
+function blogCard(p) {
+  return `<div class="bcard" onclick="toast('Opening: ${p.title}')">
+    <div class="b-cat">${p.cat}</div>
+    <div class="b-title">${p.title}</div>
+    <div class="b-exc">${p.exc}</div>
+    <div class="b-meta">${p.auth} · ${p.date} · ${p.rt} read<div class="b-read">Read More →</div></div>
+  </div>`;
+}
+
+function ticker(txt) {
+  const t = (txt||'NEW ALBUM MAY 18TH ✦ OMAKASE OR DIE ✦ SBF ✦ THE SUSHI CHEF ✦ ').repeat(8);
+  return `<div class="ticker"><div class="ticker-inner"><span>${t}</span><span>${t}</span></div></div>`;
+}
+
+function secHead(title, fn) {
+  return `<div class="sec-head"><h2 class="sec-h2">${title}</h2>${fn?`<span class="sec-more" onclick="go('${fn}')">View All →</span>`:''}</div>`;
+}
+
+function ctaStrip(h, sub, btnTxt, action) {
+  return `<section class="sec" style="text-align:center;padding:3rem 2rem"><div class="container">
+    <div style="font-family:var(--fd);font-size:clamp(32px,5vw,64px);letter-spacing:.08em;margin-bottom:.75rem">${h}</div>
+    <p style="font-family:var(--fs);font-style:italic;font-weight:300;color:var(--fgm);font-size:16px;max-width:480px;margin:0 auto 1.5rem">${sub}</p>
+    <button class="presave" onclick="${action}">${btnTxt}</button>
+  </div></section>`;
+}
+
+/* ---- PAGES ---- */
+const pages = {
+
+  home() {
+    return `
+    <section class="hero">
+      <div class="hero-bg">SBF</div>
+      <div class="sushi-rain" id="sushiRain"></div>
+      <div style="position:relative;z-index:2">
+        <div class="hero-eye">The Sushi Chef — Official Site</div>
+        <h1 class="hero-h1">SBF</h1>
+        <p class="hero-sub">Omakase or Die</p>
+        <div class="cdown-wrap">
+          <div class="cdown-title">UNTITLED ALBUM</div>
+          <div class="cdown-date">DROPPING MAY 18, 2025</div>
+          <div class="cdown-nums" id="cd">
+            <div class="cu"><span class="cn" id="cD">00</span><span class="cl">Days</span></div>
+            <span class="csep">:</span>
+            <div class="cu"><span class="cn" id="cH">00</span><span class="cl">Hours</span></div>
+            <span class="csep">:</span>
+            <div class="cu"><span class="cn" id="cM">00</span><span class="cl">Mins</span></div>
+            <span class="csep">:</span>
+            <div class="cu"><span class="cn" id="cS">00</span><span class="cl">Secs</span></div>
+          </div>
+          <button class="presave" onclick="toast('Pre-save link coming soon! 🍣')">Pre-Save Now</button>
+        </div>
+      </div>
+    </section>
+    ${ticker()}
+    <section class="sec sec-alt"><div class="container">
+      ${secHead('MUSIC','music')}
+      <div class="mgrid">${ALBUMS.slice(0,3).map(albumCard).join('')}</div>
+    </div></section>
+    <section class="sec"><div class="container">
+      ${secHead('SHOP','shop')}
+      <div class="pgrid">${PRODUCTS.slice(0,4).map(productCard).join('')}</div>
+    </div></section>
+    ${ticker('OMAKASE №1 · THE SCENT OF THE CRAFT · SHOP FRAGRANCE · NEW COLLECTION · ')}
+    <section class="sec sec-alt"><div class="container">
+      <div class="frag-feature">
+        <div class="frag-bottle">🍶</div>
+        <div class="frag-copy">
+          <h2>THE SCENT OF THE CRAFT</h2>
+          <p>Hinoki. Yuzu. Sea salt. The ritual of omakase distilled into 50ml.</p>
+          <div class="notes">${['Hinoki Wood','Yuzu','Sea Salt','White Tea','Cedar'].map(n=>`<span class="note">${n}</span>`).join('')}</div>
+          <button class="presave" onclick="go('fragrance')">Shop Fragrance</button>
+        </div>
+      </div>
+    </div></section>
+    <section class="sec"><div class="container">
+      ${secHead('BLOG','blog')}
+      <div class="bgrid">${POSTS.slice(0,3).map(blogCard).join('')}</div>
+    </div></section>`;
+  },
+
+  music() {
+    return `
+    <div class="page-hero"><div class="page-hero-inner">
+      <div class="page-breadcrumb" onclick="go('home')">SBF <span>/ Music</span></div>
+      <h1 class="page-h1">MUSIC</h1>
+      <p class="page-desc">Every project, every format. Vinyl, CD, Digital. The full catalog.</p>
+    </div></div>
+    ${ticker('UNTITLED — MAY 18TH · DEMO TAPE VOL.1 · OMAKASE EP · PRE-SAVE NOW · ')}
+    <section class="sec"><div class="container">
+      ${secHead('UPCOMING')}
+      <div class="mgrid">${ALBUMS.filter(a=>a.tag==='UPCOMING').map(albumCard).join('')}</div>
+    </div></section>
+    <section class="sec sec-alt"><div class="container">
+      ${secHead('CATALOG')}
+      <div class="mgrid">${ALBUMS.filter(a=>a.tag!=='UPCOMING').map(albumCard).join('')}</div>
+    </div></section>
+    <section class="sec" style="text-align:center;padding:3rem 2rem"><div class="container">
+      <div style="font-family:var(--fd);font-size:clamp(32px,5vw,64px);letter-spacing:.08em;margin-bottom:1rem">STREAM EVERYWHERE</div>
+      <p style="font-family:var(--fs);font-style:italic;font-weight:300;color:var(--fgm);font-size:16px;margin-bottom:2rem">SBF on all major platforms. Pick yours.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        ${['🎵 Spotify','🍎 Apple Music','▶ YouTube Music','🎶 Tidal','☁️ SoundCloud'].map(s=>`<button class="presave" style="font-size:10px;margin-top:0" onclick="toast('Opening ${s}...')">${s}</button>`).join('')}
+      </div>
+    </div></section>`;
+  },
+
+  shop() {
+    return `
+    <div class="page-hero"><div class="page-hero-inner">
+      <div class="page-breadcrumb" onclick="go('home')">SBF <span>/ Shop</span></div>
+      <h1 class="page-h1">SHOP</h1>
+      <p class="page-desc">Apparel, accessories, bundles, and limited drops. Wear the craft.</p>
+    </div></div>
+    ${ticker('FREE SHIPPING OVER $75 · LIMITED DROPS · NEW ARRIVALS · WEAR THE CRAFT · ')}
+    <section class="sec"><div class="container">
+      <div class="filter-tabs" id="shopTabs">
+        <button class="ftab on" data-f="all">All</button>
+        <button class="ftab" data-f="apparel">Apparel</button>
+        <button class="ftab" data-f="accessories">Accessories</button>
+        <button class="ftab" data-f="bundle">Bundles</button>
+      </div>
+      <div class="pgrid" id="shopGrid">${PRODUCTS.map(productCard).join('')}</div>
+    </div></section>
+    <section class="sec sec-alt" style="text-align:center;padding:3rem 2rem"><div class="container">
+      <div style="font-family:var(--fd);font-size:clamp(32px,5vw,60px);letter-spacing:.06em;margin-bottom:.75rem">SIZING & SHIPPING</div>
+      <p style="font-family:var(--fs);font-style:italic;font-weight:300;color:var(--fgm);font-size:16px;max-width:540px;margin:0 auto 1.5rem">Free standard shipping over $75. Expedited and international at checkout.</p>
+      <button class="presave" onclick="toast('Size guide coming soon!')">View Size Guide</button>
+    </div></section>`;
+  },
+
+  fragrance() {
+    return `
+    <div class="frag-hero">
+      <div class="frag-hero-bg">SCENT</div>
+      <div class="frag-hero-content">
+        <div class="frag-eyebrow">SBF Fragrance — Est. 2024</div>
+        <h1 class="frag-h1">THE SCENT<br>OF THE CRAFT</h1>
+        <p class="frag-tagline">Omakase in a bottle. The discipline of the knife. The cedar of the board.</p>
+        <button class="presave" onclick="toast('Omakase №1 in stock! 🍶')">Shop Now</button>
+      </div>
+    </div>
+    ${ticker('OMAKASE №1 · KNIFE & FIRE · THE KITCHEN · SCENT THE CRAFT · SMALL BATCH · ')}
+    <section class="sec"><div class="container">
+      ${secHead('COLLECTION')}
+      <div class="frag-grid">${FRAGS.map(f=>`
+        <div class="frag-card">
+          <span class="frag-card-emoji">${f.e}</span>
+          <div class="frag-card-name">${f.name}</div>
+          <div class="frag-card-sub">${f.sub}</div>
+          <div class="frag-card-price">${f.price}</div>
+          <div class="notes" style="justify-content:center;margin-bottom:1rem">${f.notes.map(n=>`<span class="note" style="font-size:8px">${n}</span>`).join('')}</div>
+          <div style="font-size:10px;color:var(--fgm);letter-spacing:.1em;margin-bottom:1rem">${f.sizes}</div>
+          <button class="p-btn" onclick="addCart();toast('Added: ${f.name} 🍶')">Add to Cart</button>
+        </div>`).join('')}
+    </div></section>
+    <section class="sec sec-alt"><div class="container">
+      <div class="frag-feature">
+        <div class="frag-copy">
+          <h2>THE PHILOSOPHY</h2>
+          <p>Omakase means "I'll leave it up to you." It's the ultimate act of trust between chef and guest.</p>
+          <p>The Sushi Chef doesn't make scents for mass appeal. We make them for people who know the difference.</p>
+          <div class="notes"><span class="note">Natural Ingredients</span><span class="note">Small Batch</span><span class="note">Chef-Crafted</span></div>
+        </div>
+        <div class="frag-bottle">🍶</div>
+      </div>
+    </div></section>
+    ${ctaStrip('FIND YOUR SCENT','Not sure which one is you? Take the quiz — 2 minutes, 5 questions.','Take the Quiz',"toast('Scent quiz coming soon! 🍶')")}`;
+  },
+
+  blog() {
+    return `
+    <div class="page-hero"><div class="page-hero-inner">
+      <div class="page-breadcrumb" onclick="go('home')">SBF <span>/ Blog</span></div>
+      <h1 class="page-h1">BLOG</h1>
+      <p class="page-desc">Stories, essays, process notes, and things worth saying out loud.</p>
+    </div></div>
+    ${ticker('MUSIC · CULTURE · BUSINESS · TRAVEL · FRAGRANCE · READ THE BLOG · ')}
+    <section class="sec"><div class="container">
+      <div class="filter-tabs" id="blogTabs">
+        <button class="ftab on" data-f="all">All</button>
+        ${[...new Set(POSTS.map(p=>p.cat))].map(c=>`<button class="ftab" data-f="${c}">${c}</button>`).join('')}
+      </div>
+      <div class="bgrid" id="blogGrid">${POSTS.map(blogCard).join('')}</div>
+    </div></section>
+    <section class="sec sec-alt" style="text-align:center;padding:3rem 2rem"><div class="container">
+      <div style="font-family:var(--fd);font-size:clamp(32px,5vw,60px);letter-spacing:.06em;margin-bottom:.75rem">NEVER MISS A POST</div>
+      <p style="font-family:var(--fs);font-style:italic;font-weight:300;color:var(--fgm);font-size:15px;margin-bottom:1.5rem;max-width:400px;margin-left:auto;margin-right:auto">Drop your email. No spam — just SBF.</p>
+      <div style="display:flex;gap:0;max-width:420px;margin:0 auto">
+        <input type="email" placeholder="your@email.com" style="flex:1;padding:13px 16px;background:var(--card);border:2px solid var(--border);border-right:none;font-family:var(--fb);font-size:12px;color:var(--fg);outline:none;transition:border-color .35s,background .35s,color .35s" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--border)'">
+        <button class="presave" style="margin:0" onclick="toast('Subscribed! 🍣')">Subscribe</button>
+      </div>
+    </div></section>`;
+  },
+
+  research() {
+    return `
+    <div class="research-hero">
+      <div class="rh-label">SBF Research Division</div>
+      <h1 class="rh-h1">RESEARCH</h1>
+      <p class="rh-sub">Deep dives into music industry economics, consumer culture, and the business of being independent.</p>
+    </div>
+    ${ticker('MARKET ANALYSIS · DEEP DIVES · INDUSTRY REPORTS · CONSUMER DATA · INDEPENDENT MUSIC · ')}
+    <section class="sec"><div class="container">
+      <div class="sec-head">
+        <h2 class="sec-h2">REPORTS</h2>
+        <span style="font-size:10px;letter-spacing:.18em;color:var(--fgm)">${REPORTS.length} PUBLISHED</span>
+      </div>
+      <div class="report-list">${REPORTS.map(r=>`
+        <div class="rcard" onclick="toast('Reading: ${r.title} 📊')">
+          <div class="rcard-num">${r.num}</div>
+          <div>
+            <div class="rcard-cat">${r.cat}</div>
+            <div class="rcard-title">${r.title}</div>
+            <div class="rcard-exc">${r.exc}</div>
+            <div style="font-size:9px;letter-spacing:.15em;color:var(--fgm);margin-top:.5rem">${r.date} · ${r.pages} PAGES</div>
+          </div>
+          <div class="rcard-arrow">→</div>
+        </div>`).join('')}
+      </div>
+    </div></section>
+    ${ctaStrip('SUBMIT A TOPIC','Have a topic you want us to dig into? Tell us what the industry needs to understand.','Submit a Topic',"toast('Research requests coming soon! 📊')")}`;
+  }
+};
+
+/* ---- FOOTER ---- */
+function footer() {
+  return `<footer><div class="ft">
+    <div class="ft-top">
+      <div>
+        <span class="ft-brand-icon">🍣</span>
+        <div class="ft-brand-name">SBF</div>
+        <p class="ft-brand-desc">The Sushi Chef. Artist, creator, fragrance maker. New album May 18th. Omakase or Die.</p>
+        <div class="ft-socials">
+          ${['📸','𝕏','▶','🎵','🎶'].map(s=>`<a class="ft-si" onclick="toast('Social coming soon!')">${s}</a>`).join('')}
+        </div>
+      </div>
+      <div class="ft-col"><h4>Music</h4><ul>
+        <li><a onclick="go('music')">New Album</a></li>
+        <li><a onclick="go('music')">Discography</a></li>
+        <li><a onclick="go('music')">Vinyl</a></li>
+        <li><a onclick="toast('Streaming links coming!')">Streaming</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Shop</h4><ul>
+        <li><a onclick="go('shop')">Apparel</a></li>
+        <li><a onclick="go('fragrance')">Fragrance</a></li>
+        <li><a onclick="go('shop')">Accessories</a></li>
+        <li><a onclick="go('shop')">Bundles</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>More</h4><ul>
+        <li><a onclick="go('blog')">Blog</a></li>
+        <li><a onclick="go('research')">Research</a></li>
+        <li><a onclick="toast('Press kit coming soon!')">Press</a></li>
+        <li><a onclick="toast('Contact page coming soon!')">Contact</a></li>
+        <li><a onclick="toast('Privacy policy')">Privacy</a></li>
+      </ul></div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-legal">© 2025 SBF OFFICIAL — ALL RIGHTS RESERVED<a onclick="toast('Privacy')">PRIVACY</a><a onclick="toast('Terms')">TERMS</a></div>
+      <div class="ft-legal">BUILT DIFFERENT 🍣</div>
+    </div>
+  </div></footer>`;
+}
+
+/* ---- SHOP FILTERS ---- */
+function shopInit() {
+  document.querySelectorAll('#shopTabs .ftab').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#shopTabs .ftab').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const f = b.dataset.f;
+      document.getElementById('shopGrid').innerHTML = (f==='all'?PRODUCTS:PRODUCTS.filter(p=>p.type===f)).map(productCard).join('');
+    });
+  });
+}
+
+/* ---- BLOG FILTERS ---- */
+function blogInit() {
+  document.querySelectorAll('#blogTabs .ftab').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#blogTabs .ftab').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const f = b.dataset.f;
+      document.getElementById('blogGrid').innerHTML = (f==='all'?POSTS:POSTS.filter(p=>p.cat===f)).map(blogCard).join('');
+    });
+  });
+}
+
+/* ---- HOME INIT ---- */
+function homeInit() {
+  const emojis = ['🍣','🍱','🍜','🍙','🥢','🐟','🍚','🥗'];
+  const rain = document.getElementById('sushiRain');
+  if (rain) {
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('div');
+      el.className = 'sdrop';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.animationDuration = (8 + Math.random() * 14) + 's';
+      el.style.animationDelay = -(Math.random() * 22) + 's';
+      el.style.fontSize = (14 + Math.random() * 22) + 'px';
+      rain.appendChild(el);
+    }
+  }
+  function tick() {
+    if (pg !== 'home') return;
+    const diff = new Date('2025-05-18T00:00:00') - new Date();
+    if (diff <= 0) {
+      const cd = document.getElementById('cd');
+      if (cd) cd.innerHTML = '<div style="font-family:var(--fd);font-size:42px;letter-spacing:.1em">OUT NOW 🍣</div>';
+      return;
+    }
+    const p = n => String(Math.floor(n)).padStart(2,'0');
+    const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+    set('cD', p(diff/86400000));
+    set('cH', p((diff%86400000)/3600000));
+    set('cM', p((diff%3600000)/60000));
+    set('cS', p((diff%60000)/1000));
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+
+/* ---- UTILS ---- */
+function addCart() {
+  cart++;
+  const el = document.getElementById('cc');
+  if (el) el.textContent = cart;
+}
+
+function toast(msg) {
+  const el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function toggleMode() {
+  const html = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const isPink = html.dataset.theme === 'pink';
+  html.dataset.theme = isPink ? 'light' : 'pink';
+  btn.textContent = isPink ? '🩷 DRUNK TANK PINK' : '☀️ LIGHT MODE';
+}
+
+/* ---- BOOT ---- */
+go('home');
+</script>
+</body>
+</html>
