@@ -3,39 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MONKE DAO - The Premier Web3.0 Country Club</title>
+    <title>MONKE DAO — The Premier Web3.0 Country Club</title>
+    <meta name="description" content="The premier Web3.0 country club. Join a global network of builders shaping the future of social organizations on Solana and beyond.">
+    <meta name="theme-color" content="#0a2818">
+    <link rel="canonical" href="https://superbstarlings.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MONKE DAO — The Premier Web3.0 Country Club">
+    <meta property="og:description" content="The premier Web3.0 country club. A global network of builders and members driving collective success.">
+    <meta property="og:url" content="https://superbstarlings.com/">
+    <meta property="og:image" content="https://superbstarlings.com/img/hero-club.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MONKE DAO — The Premier Web3.0 Country Club">
+    <meta name="twitter:description" content="The premier Web3.0 country club. A global network of builders and members driving collective success.">
+    <meta name="twitter:image" content="https://superbstarlings.com/img/hero-club.jpg">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
+    <!-- Navigation (mobile-first: hamburger + cart top right; desktop: pills top right) -->
+    <nav class="navbar" aria-label="Main navigation">
         <div class="nav-container">
-            <div class="logo">
+            <a href="#home" class="logo" aria-label="MonkeDAO Home">
                 <div class="logo-text">
                     <span class="logo-line1">MONKE</span>
-                    <span class="logo-line2">AO</span>
+                    <span class="logo-line2">DAO</span>
                 </div>
-            </div>
+            </a>
             <div class="nav-right">
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-pill active">Home</a></li>
-                    <li><a href="#story">Our Story</a></li>
-                    <li><a href="#benefits">Benefits</a></li>
-                    <li><a href="#resources">Resources</a></li>
-                    <li><a href="#monkefoundry">MonkeFoundry</a></li>
-                    <li><a href="#shop">Shop</a></li>
+                <ul class="nav-menu nav-menu-desktop" id="nav-menu-desktop" role="menubar">
+                    <li role="none"><a href="#home" class="nav-link nav-pill active" role="menuitem">Home</a></li>
+                    <li role="none"><a href="#story" class="nav-link" role="menuitem">Our Story</a></li>
+                    <li role="none"><a href="#benefits" class="nav-link" role="menuitem">Benefits</a></li>
+                    <li role="none"><a href="#resources" class="nav-link" role="menuitem">Resources</a></li>
+                    <li role="none"><a href="#starling-foundry" class="nav-link" role="menuitem">Starling Foundry</a></li>
+                    <li role="none"><a href="#shop" class="nav-link" role="menuitem">Shop</a></li>
                 </ul>
-                <div class="cart-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9 2L7.17 4H3C1.9 4 1 4.9 1 6V18C1 19.1 1.9 20 3 20H21C22.1 20 23 19.1 23 18V6C23 4.9 22.1 4 21 4H16.83L15 2H9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="nav-actions">
+                    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu-overlay">
+                        <span class="menu-toggle-icon icon-open" aria-hidden="true">☰</span>
+                        <span class="menu-toggle-icon icon-close" aria-hidden="true">×</span>
+                    </button>
+                    <a href="#shop" class="cart-icon" aria-label="Shopping cart">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="20" cy="21" r="1" stroke="currentColor" stroke-width="2"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile menu overlay — direct child of body so it is never trapped by stacking context -->
+    <div class="nav-menu-overlay" id="nav-menu-overlay" aria-hidden="true">
+        <ul class="nav-menu nav-menu-mobile" id="nav-menu" role="menubar">
+            <li role="none"><a href="#home" class="nav-link nav-pill active" role="menuitem">Home</a></li>
+            <li role="none"><a href="#story" class="nav-link" role="menuitem">Our Story</a></li>
+            <li role="none"><a href="#benefits" class="nav-link" role="menuitem">Benefits</a></li>
+            <li role="none"><a href="#resources" class="nav-link" role="menuitem">Resources</a></li>
+            <li role="none"><a href="#starling-foundry" class="nav-link" role="menuitem">Starling Foundry</a></li>
+            <li role="none"><a href="#shop" class="nav-link" role="menuitem">Shop</a></li>
+        </ul>
+    </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero-section">
@@ -48,7 +80,7 @@
     </section>
 
     <!-- Future of Social Organizations -->
-    <section class="future-section">
+    <section id="story" class="future-section">
         <div class="container">
             <h2 class="section-title">The future of social organizations</h2>
             <p class="section-description">
@@ -76,7 +108,7 @@
     </section>
 
     <!-- Global Network State -->
-    <section class="network-section">
+    <section id="resources" class="network-section">
         <div class="container">
             <h2 class="section-title">We're more than a community, we're a global network state</h2>
             <p class="section-description">
@@ -143,7 +175,7 @@
     </section>
 
     <!-- Web3 Platforms Section -->
-    <section class="platforms-section">
+    <section id="starling-foundry" class="platforms-section">
         <div class="container">
             <h2 class="section-title">Our Monkes are Founders of leading Web3.0 platforms</h2>
             <p class="section-description">
@@ -265,6 +297,20 @@
         </div>
     </section>
 
+    <!-- Shop -->
+    <section id="shop" class="shop-section">
+        <div class="container shop-inner">
+            <h2 class="section-title">Shop</h2>
+            <p class="section-description">
+                Official merch and drops for members. Browse the store and rep the flock.
+            </p>
+            <a href="#" class="learn-more-btn shop-cta" rel="noopener noreferrer">
+                Open shop
+                <span class="btn-icon">→</span>
+            </a>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-container">
@@ -277,7 +323,7 @@
                     <a href="#story">Our Story</a>
                     <a href="#benefits">Benefits</a>
                     <a href="#resources">Resources</a>
-                    <a href="#monkefoundry">BWMD</a>
+                    <a href="#starling-foundry">Starling Foundry</a>
                     <a href="#shop">Shop</a>
                 </div>
             </div>
@@ -314,10 +360,11 @@
                 <a href="#">DAO Docs</a>
                 <a href="#">Privacy Policy</a>
                 <a href="#">Terms</a>
-                <a href="#">Brand Kit</a>
+                <a href="brand-kit.html">Brand Kit</a>
+                <a href="newsroom.html">Newsroom</a>
             </div>
             <div class="footer-copyright">
-                © MonkeDAO 2025
+                © MonkeDAO 2026
             </div>
         </div>
     </footer>
