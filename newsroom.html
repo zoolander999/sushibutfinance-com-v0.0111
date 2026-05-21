@@ -60,31 +60,8 @@
         </header>
 
         <div class="container">
-            <div class="news-grid">
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-date">May 2026</p>
-                        <h3>Superb Starlings site refresh launches</h3>
-                        <p>Mobile-first navigation, brand kit, and newsroom pages ship for members and press.</p>
-                        <a href="index.html" class="read-more">View site <span aria-hidden="true">→</span></a>
-                    </div>
-                </article>
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-date">Q1 2026</p>
-                        <h3>28-city IRL event series continues</h3>
-                        <p>Chapters worldwide host meetups connecting builders across the global network state.</p>
-                        <a href="index.html#benefits" class="read-more">Learn more <span aria-hidden="true">→</span></a>
-                    </div>
-                </article>
-                <article class="news-card">
-                    <div class="news-card-body">
-                        <p class="news-date">2025</p>
-                        <h3>MonkeVentures passes 35 portfolio teams</h3>
-                        <p>The syndicate expands deal flow access for everyday investors in the community.</p>
-                        <a href="index.html#benefits" class="read-more">Read overview <span aria-hidden="true">→</span></a>
-                    </div>
-                </article>
+            <div class="news-grid" id="news-grid" aria-live="polite">
+                <p class="news-loading">Loading announcements…</p>
             </div>
         </div>
 
@@ -109,5 +86,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="newsroom.js"></script>
 </body>
 </html>
