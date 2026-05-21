@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
     <title>MONKE DAO — The Premier Web3.0 Country Club</title>
     <meta name="description" content="The premier Web3.0 country club. Join a global network of builders shaping the future of social organizations on Solana and beyond.">
     <meta name="theme-color" content="#0a2818">
@@ -20,8 +22,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="img/hero-club.jpg" as="image">
 </head>
 <body class="has-launch-bar">
+    <a href="#story" class="skip-link">Skip to content</a>
     <!-- Navigation (mobile-first: hamburger + cart top right; desktop: pills top right) -->
     <nav class="navbar" aria-label="Main navigation">
         <div class="nav-container">
@@ -41,6 +45,10 @@
                     <li role="none"><a href="#shop" class="nav-link" role="menuitem">Shop</a></li>
                 </ul>
                 <div class="nav-actions">
+                    <button type="button" class="sound-toggle" id="sound-toggle" aria-label="Enable ambience" aria-pressed="false">
+                        <svg class="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2"/><line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2"/></svg>
+                        <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </button>
                     <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu-overlay">
                         <span class="menu-toggle-icon icon-open" aria-hidden="true">☰</span>
                         <span class="menu-toggle-icon icon-close" aria-hidden="true">×</span>
@@ -73,7 +81,9 @@
     <aside class="launch-bar" aria-label="New pages">
         <div class="launch-bar-inner container">
             <span class="launch-hearts" aria-hidden="true">♥ ♥</span>
-            <span>Brand Kit &amp; Newsroom are live</span>
+            <strong id="launch-countdown" class="launch-countdown" aria-live="polite">v0.01 loading…</strong>
+            <span class="launch-divider" aria-hidden="true">·</span>
+            <span>Brand Kit &amp; Newsroom</span>
             <a href="brand-kit.html">Brand Kit</a>
             <a href="newsroom.html">Newsroom</a>
         </div>
@@ -82,10 +92,16 @@
     <!-- Hero Section -->
     <section id="home" class="hero-section">
         <div class="hero-image">
-            <img src="img/hero-club.jpg" alt="MonkeDAO Community">
+            <video id="hero-video" class="hero-video" aria-hidden="true" tabindex="-1"></video>
+            <img id="hero-fallback-img" class="hero-fallback-img" src="img/hero-club.jpg" alt="">
+            <div class="hero-vignette" aria-hidden="true"></div>
         </div>
         <div class="hero-overlay">
+            <p class="hero-badge">v0.01</p>
             <h1 class="hero-title">The Premier Web3.0 Country Club</h1>
+            <button type="button" class="hero-play-btn" id="hero-play-btn" aria-label="Play hero video with sound">
+                <span aria-hidden="true">▶</span> Watch
+            </button>
         </div>
     </section>
 
@@ -100,6 +116,17 @@
                 Our Story
                 <span class="btn-icon">→</span>
             </a>
+        </div>
+    </section>
+
+    <!-- Experience reels — real video slots (see media/) -->
+    <section class="reels-section" aria-labelledby="reels-heading">
+        <div class="container">
+            <h2 id="reels-heading" class="section-title">Experience the flock</h2>
+            <p class="section-description">Swipe through moments from events, chapters, and community — tap to play with sound.</p>
+        </div>
+        <div class="reels-track-wrap">
+            <div class="reels-track" id="reels-track"></div>
         </div>
     </section>
 
@@ -380,5 +407,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="media.js" defer></script>
 </body>
 </html>

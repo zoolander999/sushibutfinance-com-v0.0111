@@ -1,0 +1,10 @@
+{
+  "name": "MonkeDAO",
+  "short_name": "MonkeDAO",
+  "description": "The Premier Web3.0 Country Club",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a2818",
+  "theme_color": "#0a2818",
+  "icons": []
+}

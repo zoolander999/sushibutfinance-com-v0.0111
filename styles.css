@@ -33,6 +33,27 @@ body {
     color: var(--light-text);
     line-height: 1.6;
     overflow-x: hidden;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    z-index: 10002;
+    padding: 12px 20px;
+    background: var(--gold);
+    color: var(--dark-green);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.skip-link:focus {
+    left: 16px;
+    top: calc(var(--nav-height) + 12px);
 }
 
 body.menu-open {
@@ -65,6 +86,19 @@ body.menu-open {
 .launch-hearts {
     color: var(--gold);
     letter-spacing: 2px;
+}
+
+.launch-countdown {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.launch-countdown.is-live {
+    color: var(--gold);
+}
+
+.launch-divider {
+    opacity: 0.5;
 }
 
 .launch-bar a {
@@ -109,6 +143,7 @@ html:has(.launch-bar) {
     top: 0;
     left: 0;
     right: 0;
+    padding-top: env(safe-area-inset-top);
     z-index: var(--z-nav);
     background-color: rgba(10, 40, 24, 0.95);
     backdrop-filter: blur(12px);
@@ -267,8 +302,8 @@ img.img-lazy.img-loaded,
     flex-shrink: 0;
 }
 
+.sound-toggle,
 .menu-toggle {
-    display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
@@ -282,13 +317,40 @@ img.img-lazy.img-loaded,
     cursor: pointer;
     font-size: 22px;
     line-height: 1;
-    transition: background-color 0.2s ease, opacity 0.2s ease;
+    transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
+.sound-toggle:active,
+.menu-toggle:active,
+.cart-icon:active,
+.learn-more-btn:active {
+    transform: scale(0.94);
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible,
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
     background-color: rgba(255, 255, 255, 0.12);
+}
+
+.sound-toggle .icon-sound-on {
+    display: none;
+}
+
+.sound-toggle.is-on {
+    background-color: rgba(212, 175, 55, 0.25);
+    color: var(--gold);
+}
+
+.sound-toggle.is-on .icon-sound-off {
+    display: none;
+}
+
+.sound-toggle.is-on .icon-sound-on {
+    display: block;
 }
 
 .menu-toggle .icon-close {
@@ -432,12 +494,62 @@ img.img-lazy.img-loaded,
     height: 100%;
 }
 
-.hero-image img {
+.hero-video,
+.hero-fallback-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.7);
-    will-change: transform;
+    filter: brightness(0.65);
+}
+
+.hero-video.is-hidden,
+.hero-fallback-img.is-hidden {
+    display: none;
+}
+
+.hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(10, 40, 24, 0.55) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 9999px;
+}
+
+.hero-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 14px 22px;
+    min-height: 48px;
+    border: none;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    touch-action: manipulation;
+}
+
+.hero-play-btn:hover,
+.hero-play-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .hero-overlay {
@@ -498,8 +610,108 @@ img.img-lazy.img-loaded,
     text-decoration: none;
     font-size: 16px;
     font-weight: 400;
-    padding: 12px 0;
+    padding: 14px 0;
+    min-height: 48px;
     transition: gap 0.3s ease;
+    touch-action: manipulation;
+}
+
+/* Experience reels — horizontal snap scroll, mobile-first */
+.reels-section {
+    padding: clamp(40px, 8vw, 80px) 0 clamp(24px, 5vw, 48px);
+    background: var(--forest-green);
+    overflow: hidden;
+}
+
+.reels-section .section-description {
+    margin-bottom: 0;
+}
+
+.reels-track-wrap {
+    margin-top: 28px;
+    padding: 0 max(20px, env(safe-area-inset-left));
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.reels-track-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+.reels-track {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 8px;
+    padding-right: 20px;
+}
+
+.reel-card {
+    flex: 0 0 min(78vw, 280px);
+    scroll-snap-align: center;
+}
+
+.reel-video-wrap {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--dark-green);
+}
+
+.reel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reel-play-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    touch-action: manipulation;
+}
+
+.reel-card.is-playing .reel-play-btn {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reel-title {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--light-text);
+}
+
+@media (min-width: 769px) {
+    .reels-track {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .reel-card {
+        flex: none;
+    }
+
+    .reel-video-wrap {
+        aspect-ratio: 16 / 10;
+    }
 }
 
 .learn-more-btn:hover {

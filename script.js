@@ -84,14 +84,35 @@ document.querySelectorAll('section:not(.hero-section)').forEach(section => {
 
 // Subtle hero parallax on the image only (not the wrapper — avoids layer traps)
 const heroSection = document.querySelector('.hero-section');
-const heroImg = heroSection?.querySelector('.hero-image img');
-if (heroImg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+const heroMedia = heroSection?.querySelector('.hero-video.is-playing') || heroSection?.querySelector('.hero-fallback-img:not(.is-hidden)');
+if (heroMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     window.addEventListener('scroll', () => {
         const rect = heroSection.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > window.innerHeight) return;
         const progress = Math.min(window.pageYOffset / (heroSection.offsetHeight || 1), 1);
-        heroImg.style.transform = `translate3d(0, ${progress * 40}px, 0)`;
+        heroMedia.style.transform = `translate3d(0, ${progress * 40}px, 0)`;
     }, { passive: true });
+}
+
+// Scroll-spy: highlight nav for visible section
+const sectionIds = ['home', 'story', 'benefits', 'resources', 'starling-foundry', 'shop'];
+const navLinks = document.querySelectorAll('.nav-menu-desktop .nav-link, .nav-menu-mobile .nav-link');
+if (navLinks.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((l) => {
+                const match = l.getAttribute('href') === `#${id}`;
+                l.classList.toggle('active', match);
+                l.classList.toggle('nav-pill', match);
+            });
+        });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
+    });
 }
 
 // Counter animation for stats

@@ -1,0 +1,29 @@
+{
+  "version": "0.01",
+  "launchOffsetMinutes": 213,
+  "hero": {
+    "poster": "img/hero-club.jpg",
+    "sources": [
+      { "src": "media/hero.mp4", "type": "video/mp4" },
+      { "src": "media/hero.webm", "type": "video/webm" }
+    ]
+  },
+  "ambient": "media/ambient.mp3",
+  "reels": [
+    {
+      "title": "IRL Events",
+      "poster": "img/events.jpg",
+      "sources": [{ "src": "media/reel-events.mp4", "type": "video/mp4" }]
+    },
+    {
+      "title": "Local Chapters",
+      "poster": "img/local-chapters.jpg",
+      "sources": [{ "src": "media/reel-chapters.mp4", "type": "video/mp4" }]
+    },
+    {
+      "title": "The Flock",
+      "poster": "img/community-photo.jpg",
+      "sources": [{ "src": "media/reel-community.mp4", "type": "video/mp4" }]
+    }
+  ]
+}
