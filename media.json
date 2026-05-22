@@ -2,28 +2,40 @@
   "version": "0.01",
   "launchOffsetMinutes": 213,
   "hero": {
-    "poster": "img/hero-club.jpg",
+    "poster": "img/hero-club.png",
     "sources": [
       { "src": "media/hero.mp4", "type": "video/mp4" },
       { "src": "media/hero.webm", "type": "video/webm" }
+    ],
+    "fallbackSources": [
+      { "src": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", "type": "video/mp4" }
     ]
   },
   "ambient": "media/ambient.mp3",
   "reels": [
     {
       "title": "IRL Events",
-      "poster": "img/events.jpg",
-      "sources": [{ "src": "media/reel-events.mp4", "type": "video/mp4" }]
+      "poster": "img/events.png",
+      "sources": [{ "src": "media/reel-events.mp4", "type": "video/mp4" }],
+      "fallbackSources": [
+        { "src": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4", "type": "video/mp4" }
+      ]
     },
     {
       "title": "Local Chapters",
-      "poster": "img/local-chapters.jpg",
-      "sources": [{ "src": "media/reel-chapters.mp4", "type": "video/mp4" }]
+      "poster": "img/local-chapters.png",
+      "sources": [{ "src": "media/reel-chapters.mp4", "type": "video/mp4" }],
+      "fallbackSources": [
+        { "src": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", "type": "video/mp4" }
+      ]
     },
     {
       "title": "The Flock",
-      "poster": "img/community-photo.jpg",
-      "sources": [{ "src": "media/reel-community.mp4", "type": "video/mp4" }]
+      "poster": "img/community-photo.png",
+      "sources": [{ "src": "media/reel-community.mp4", "type": "video/mp4" }],
+      "fallbackSources": [
+        { "src": "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4", "type": "video/mp4" }
+      ]
     }
   ]
 }

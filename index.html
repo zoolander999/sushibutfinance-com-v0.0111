@@ -13,16 +13,16 @@
     <meta property="og:title" content="MONKE DAO — The Premier Web3.0 Country Club">
     <meta property="og:description" content="The premier Web3.0 country club. A global network of builders and members driving collective success.">
     <meta property="og:url" content="https://superbstarlings.com/">
-    <meta property="og:image" content="https://superbstarlings.com/img/hero-club.jpg">
+    <meta property="og:image" content="https://superbstarlings.com/img/hero-club.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="MONKE DAO — The Premier Web3.0 Country Club">
     <meta name="twitter:description" content="The premier Web3.0 country club. A global network of builders and members driving collective success.">
-    <meta name="twitter:image" content="https://superbstarlings.com/img/hero-club.jpg">
+    <meta name="twitter:image" content="https://superbstarlings.com/img/hero-club.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="preload" href="img/hero-club.jpg" as="image">
+    <link rel="preload" href="img/hero-club.png" as="image">
 </head>
 <body class="has-launch-bar">
     <a href="#story" class="skip-link">Skip to content</a>
@@ -45,6 +45,8 @@
                     <li role="none"><a href="#shop" class="nav-link" role="menuitem">Shop</a></li>
                 </ul>
                 <div class="nav-actions">
+                    <span class="profile-chip" id="profile-chip" hidden></span>
+                    <button type="button" class="join-btn" data-open-member>Join</button>
                     <button type="button" class="sound-toggle" id="sound-toggle" aria-label="Enable ambience" aria-pressed="false">
                         <svg class="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2"/><line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2"/></svg>
                         <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="2"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -74,6 +76,7 @@
             <li role="none"><a href="#resources" class="nav-link" role="menuitem">Resources</a></li>
             <li role="none"><a href="#starling-foundry" class="nav-link" role="menuitem">Starling Foundry</a></li>
             <li role="none"><a href="#shop" class="nav-link" role="menuitem">Shop</a></li>
+            <li role="none"><button type="button" class="nav-link nav-link-btn" data-open-member>Join the flock</button></li>
         </ul>
     </div>
 
@@ -93,7 +96,7 @@
     <section id="home" class="hero-section">
         <div class="hero-image">
             <video id="hero-video" class="hero-video" aria-hidden="true" tabindex="-1"></video>
-            <img id="hero-fallback-img" class="hero-fallback-img" src="img/hero-club.jpg" alt="">
+            <img id="hero-fallback-img" class="hero-fallback-img" src="img/hero-club.png" alt="">
             <div class="hero-vignette" aria-hidden="true"></div>
         </div>
         <div class="hero-overlay">
@@ -133,14 +136,14 @@
     <!-- Photo Grid -->
     <section class="photo-grid-section">
         <div class="photo-grid">
-            <div class="photo-item"><img src="img/gallery-1.jpg" alt="Community Event"></div>
-            <div class="photo-item"><img src="img/gallery-2.jpg" alt="Community Gathering"></div>
-            <div class="photo-item"><img src="img/gallery-3.jpg" alt="Team Event"></div>
-            <div class="photo-item"><img src="img/gallery-4.jpg" alt="Community Meeting"></div>
-            <div class="photo-item"><img src="img/gallery-5.jpg" alt="Workspace"></div>
-            <div class="photo-item"><img src="img/gallery-6.jpg" alt="Team Dinner"></div>
-            <div class="photo-item"><img src="img/gallery-7.jpg" alt="MonkeDAO Merch"></div>
-            <div class="photo-item"><img src="img/gallery-8.jpg" alt="Group Photo"></div>
+            <div class="photo-item"><img src="img/gallery-1.png" alt="Community Event"></div>
+            <div class="photo-item"><img src="img/gallery-2.png" alt="Community Gathering"></div>
+            <div class="photo-item"><img src="img/gallery-3.png" alt="Team Event"></div>
+            <div class="photo-item"><img src="img/gallery-4.png" alt="Community Meeting"></div>
+            <div class="photo-item"><img src="img/gallery-5.png" alt="Workspace"></div>
+            <div class="photo-item"><img src="img/gallery-6.png" alt="Team Dinner"></div>
+            <div class="photo-item"><img src="img/gallery-7.png" alt="MonkeDAO Merch"></div>
+            <div class="photo-item"><img src="img/gallery-8.png" alt="Group Photo"></div>
         </div>
     </section>
 
@@ -261,7 +264,7 @@
                 <!-- Local Chapters -->
                 <div class="benefit-card">
                     <div class="benefit-image">
-                        <img src="img/local-chapters.jpg" alt="Local Chapters">
+                        <img src="img/local-chapters.png" alt="Local Chapters">
                     </div>
                     <div class="benefit-icon">📍</div>
                     <h3 class="benefit-title">Local Chapters</h3>
@@ -273,7 +276,7 @@
                 <!-- Events -->
                 <div class="benefit-card">
                     <div class="benefit-image">
-                        <img src="img/events.jpg" alt="Events">
+                        <img src="img/events.png" alt="Events">
                     </div>
                     <div class="benefit-icon">🌐</div>
                     <h3 class="benefit-title">Events</h3>
@@ -285,7 +288,7 @@
                 <!-- Investments -->
                 <div class="benefit-card">
                     <div class="benefit-image">
-                        <img src="img/investments.jpg" alt="MonkeVentures">
+                        <img src="img/investments.png" alt="MonkeVentures">
                     </div>
                     <div class="benefit-icon">🌱</div>
                     <h3 class="benefit-title">Investments</h3>
@@ -301,7 +304,7 @@
     <section class="community-section">
         <div class="community-container">
             <div class="community-image">
-                <img src="img/community-photo.jpg" alt="MonkeDAO Community">
+                <img src="img/community-photo.png" alt="MonkeDAO Community">
             </div>
             <div class="community-content">
                 <h2 class="section-title">Community</h2>
@@ -347,6 +350,29 @@
             </a>
         </div>
     </section>
+
+    <!-- Member modal — v0.01 waitlist; Dynamic / Whop / Stripe soon -->
+    <div class="member-modal" id="member-modal" aria-hidden="true" role="dialog" aria-labelledby="member-modal-title">
+        <div class="member-modal-panel">
+            <button type="button" class="member-modal-close" data-close-member aria-label="Close">×</button>
+            <p class="member-eyebrow">IT'S SHOWTIME</p>
+            <h2 id="member-modal-title" class="member-modal-title">Join the flock</h2>
+            <p class="member-modal-lead">Save your spot for v0.01 — email &amp; handle now; wallet login and payments land next.</p>
+            <form id="member-form" class="member-form">
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" required autocomplete="email" placeholder="you@email.com">
+                </label>
+                <label>
+                    <span>Handle</span>
+                    <input type="text" name="handle" autocomplete="username" placeholder="@yourhandle">
+                </label>
+                <button type="submit" class="member-submit">Reserve my spot</button>
+            </form>
+            <p id="member-status" class="member-status" role="status"></p>
+            <ul class="integration-list" id="integration-list" aria-label="Upcoming integrations"></ul>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -406,7 +432,9 @@
         </div>
     </footer>
 
+    <script src="flock.js"></script>
     <script src="script.js"></script>
     <script src="media.js" defer></script>
+    <script src="platform.js" defer></script>
 </body>
 </html>

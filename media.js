@@ -35,10 +35,12 @@
         const tick = () => {
             const diff = Number(target) - Date.now();
             if (diff <= 0) {
-                el.textContent = 'v0.01 is live';
+                el.textContent = "IT'S SHOWTIME — v0.01 live";
                 el.classList.add('is-live');
+                document.body.classList.add('is-showtime');
                 return;
             }
+            if (diff < 3600000) document.body.classList.add('is-showtime');
             const h = Math.floor(diff / 3600000);
             const m = Math.floor((diff % 3600000) / 60000);
             const s = Math.floor((diff % 60000) / 1000);
@@ -58,28 +60,15 @@
         if (!video) return;
 
         const hero = mediaConfig?.hero;
-        const poster = hero?.poster || 'img/hero-club.jpg';
+        const poster = hero?.poster || 'img/hero-club.png';
         video.setAttribute('poster', poster);
-        if (fallback) fallback.src = poster;
-
-        const sources = hero?.sources || [
-            { src: 'media/hero.mp4', type: 'video/mp4' },
-            { src: 'media/hero.webm', type: 'video/webm' }
-        ];
-
-        video.innerHTML = sources
-            .map((s) => `<source src="${s.src}" type="${s.type}">`)
-            .join('');
-
-        const showFallback = () => {
-            video.classList.add('is-hidden');
-            if (fallback) fallback.classList.remove('is-hidden');
-        };
-
-        video.addEventListener('error', showFallback);
+        if (fallback) {
+            fallback.src = poster;
+            fallback.alt = 'MonkeDAO community';
+        }
 
         if (reducedMotion) {
-            showFallback();
+            showHeroImage(video, fallback);
             return;
         }
 
@@ -89,20 +78,54 @@
         video.setAttribute('playsinline', '');
         video.setAttribute('webkit-playsinline', '');
 
-        const tryPlay = () => {
+        const allSources = [
+            ...(hero?.sources || []),
+            ...(hero?.fallbackSources || [])
+        ];
+
+        attachVideoSources(video, allSources, () => {
             video.play().then(() => {
                 video.classList.add('is-playing');
                 if (fallback) fallback.classList.add('is-hidden');
-            }).catch(showFallback);
-        };
-
-        if (video.readyState >= 2) tryPlay();
-        else video.addEventListener('loadeddata', tryPlay, { once: true });
+            }).catch(() => showHeroImage(video, fallback));
+        }, () => showHeroImage(video, fallback));
 
         document.getElementById('hero-play-btn')?.addEventListener('click', () => {
             video.muted = false;
-            tryPlay();
+            video.play().catch(() => {});
         });
+    }
+
+    function showHeroImage(video, img) {
+        video.classList.add('is-hidden');
+        if (img) img.classList.remove('is-hidden');
+    }
+
+    function attachVideoSources(video, sources, onReady, onFail) {
+        if (!sources.length) {
+            onFail();
+            return;
+        }
+        let i = 0;
+        const tryNext = () => {
+            if (i >= sources.length) {
+                onFail();
+                return;
+            }
+            const s = sources[i++];
+            video.innerHTML = `<source src="${s.src}" type="${s.type}">`;
+            video.load();
+        };
+        video.onloadeddata = () => {
+            video.onloadeddata = null;
+            video.onerror = null;
+            onReady();
+        };
+        video.onerror = () => {
+            video.onloadeddata = null;
+            tryNext();
+        };
+        tryNext();
     }
 
     function initReels() {
@@ -111,14 +134,13 @@
 
         const reels = mediaConfig?.reels || [];
         track.innerHTML = reels.map((reel, i) => {
-            const src = reel.sources?.[0]?.src || '';
             const poster = reel.poster || '';
+            const sources = JSON.stringify([...(reel.sources || []), ...(reel.fallbackSources || [])]);
             return `
                 <article class="reel-card" data-reel="${i}">
                     <div class="reel-video-wrap">
-                        <video class="reel-video" muted playsinline loop preload="metadata" poster="${poster}" data-src="${src}">
-                            ${(reel.sources || []).map((s) => `<source data-src="${s.src}" type="${s.type}">`).join('')}
-                        </video>
+                        <img class="reel-poster" src="${poster}" alt="">
+                        <video class="reel-video" muted playsinline loop preload="none" poster="${poster}" data-sources='${sources.replace(/'/g, '&#39;')}'></video>
                         <button type="button" class="reel-play-btn" aria-label="Play ${reel.title}">▶</button>
                     </div>
                     <p class="reel-title">${reel.title}</p>
@@ -154,19 +176,25 @@
 
     function loadAndPlayReel(video) {
         if (reducedMotion) return;
-        const src = video.dataset.src;
-        if (!src) return;
-        if (!video.querySelector('source[src]')) {
-            video.querySelectorAll('source').forEach((s) => {
-                if (s.dataset.src) {
-                    s.src = s.dataset.src;
-                }
-            });
-            video.load();
+        const card = video.closest('.reel-card');
+        if (video.dataset.loaded === '1') {
+            video.muted = true;
+            video.play().catch(() => {});
+            card?.classList.add('is-playing');
+            return;
         }
-        video.muted = true;
-        video.play().catch(() => {});
-        video.closest('.reel-card')?.classList.add('is-playing');
+        let sources = [];
+        try {
+            sources = JSON.parse(video.dataset.sources || '[]');
+        } catch (_) {}
+        attachVideoSources(video, sources, () => {
+            video.dataset.loaded = '1';
+            video.muted = true;
+            video.play().catch(() => {});
+            card?.classList.add('is-playing');
+        }, () => {
+            card?.classList.add('poster-only');
+        });
     }
 
     function initSoundToggle() {
