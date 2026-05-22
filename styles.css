@@ -336,6 +336,17 @@ body.has-launch-bar {
     --launch-bar-height: 40px;
 }
 
+body.is-showtime .launch-bar {
+    background: linear-gradient(90deg, #2d5f4a, var(--gold), #2d5f4a);
+    background-size: 200% 100%;
+    animation: showtime-bar 2.5s linear infinite;
+}
+
+@keyframes showtime-bar {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
 html:has(.launch-bar) {
     scroll-padding-top: calc(var(--nav-height) + 40px);
 }
