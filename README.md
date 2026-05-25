@@ -21,9 +21,13 @@ A modern Web3.0 community website inspired by MonkeDAO design.
 
 ## Setup
 
-1. Clone the repository
-2. Open `index.html` in your browser
-3. No build process required!
+```bash
+git clone https://github.com/zoolander999/superbstarlings-com-1.25.git
+cd superbstarlings-com-1.25
+# open index.html or use a static server
+```
+
+No build step required. See [DEPLOY.md](DEPLOY.md) for push + Vercel.
 
 ## Structure
 
@@ -37,9 +41,13 @@ A modern Web3.0 community website inspired by MonkeDAO design.
 └── README.md          # This file
 ```
 
+## Repository
+
+https://github.com/zoolander999/superbstarlings-com-1.25
+
 ## Live Demo
 
-Visit the live site at: [superbstarlings.com](https://superbstarlings.com)
+Production: [superbstarlings.com](https://superbstarlings.com) (after Vercel deploy — see DEPLOY.md)
 
 ## License
 

@@ -1,42 +1,43 @@
 # Deploy live (GitHub + Vercel)
 
+**Remote:** [github.com/zoolander999/superbstarlings-com-1.25](https://github.com/zoolander999/superbstarlings-com-1.25)
+
 ## 1. Push to GitHub (required first)
 
-This machine’s SSH key is tied to a user **without** access to `MEMELANDMEMELAND/superbstarlings-com-1.25`. On your Mac, logged in as someone with write access:
+SSH on this Mac is already **zoolander999** ([profile](https://github.com/zoolander999)). The repo must exist before the first push.
 
-### Option A — GitHub CLI (fastest)
+### Step A — Create the repo (one time, ~30 seconds)
 
-```bash
-brew install gh   # if needed
-gh auth login     # choose GitHub.com → HTTPS → login as MEMELANDMEMELAND
-cd /Users/BPMOG88/superbstarlings-com-1.25
-git push origin main
-```
+1. Open **[github.com/new](https://github.com/new)** while logged in as **zoolander999**
+2. Repository name: `superbstarlings-com-1.25`
+3. **Public**
+4. Do **not** add README, .gitignore, or license (we already have commits)
+5. Click **Create repository**
 
-### Option B — SSH key on the org account
-
-Add your Mac’s public key (`~/.ssh/id_ed25519.pub` or `id_rsa.pub`) to the **MEMELANDMEMELAND** GitHub account (or a bot user with repo access), then:
+### Step B — Push
 
 ```bash
 cd /Users/BPMOG88/superbstarlings-com-1.25
-git push origin main
+git remote set-url origin git@github.com:zoolander999/superbstarlings-com-1.25.git
+git push -u origin main
 ```
 
-### Option C — Personal access token (HTTPS)
+Or run `./push-live.sh`
+
+You should see **7+ commits** publish (nav fix → v0.01 → showtime → Vercel config).
+
+### HTTPS alternative
 
 ```bash
-git remote set-url origin https://github.com/MEMELANDMEMELAND/superbstarlings-com-1.25.git
-git push origin main
-# Username: your-github-username  Password: ghp_xxxx (PAT with repo scope)
+git remote set-url origin https://github.com/zoolander999/superbstarlings-com-1.25.git
+git push -u origin main
 ```
-
-You should see **6–7 commits** publish (nav fix → v0.01 → showtime assets).
 
 ---
 
 ## 2. Vercel (recommended for live site)
 
-1. Go to [vercel.com/new](https://vercel.com/new) → **Import** `MEMELANDMEMELAND/superbstarlings-com-1.25`
+1. Go to [vercel.com/new](https://vercel.com/new) → **Import** `zoolander999/superbstarlings-com-1.25`
 2. Framework preset: **Other** (static site — no build)
 3. Root directory: `.`
 4. Build command: leave **empty**
